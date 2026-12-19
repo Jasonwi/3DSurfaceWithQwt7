@@ -59,6 +59,8 @@ Copy-Item .\build-win\bin\Release\*.exe, .\build-win\bin\Release\*.dll $dist
 
 将整个 portable 目录复制到目标电脑。确认其中包含 `platforms\qwindows.dll`。如果目标电脑提示缺少 VCRUNTIME 或 MSVCP DLL，安装 Microsoft Visual C++ x64 Redistributable 后重试。
 
+以上第 2 步到第 4 步也可以自动完成：在仓库根目录执行 `.\build-portable.ps1`，脚本会自动探测 Qt、按需配置并编译 `qwtplot3d`，再运行 `windeployqt` 生成 `build-win\portable`。详细参数与示例见 `功能说明.md` 第 8 节。
+
 ## 常见配置问题
 
 | 现象 | 检查方法 |
